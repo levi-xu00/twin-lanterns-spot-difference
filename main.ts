@@ -1,3 +1,10 @@
+// Twin Lanterns — a hand-drawn spot-the-difference game set around a lantern-lit
+// festival street at dusk. Two near-identical scenes sit side by side; the player
+// taps the spots where they differ, racing a gentle timer across 4 levels of
+// growing subtlety, with hints, a mistake allowance, and a calm paper-and-ink
+// look. This entrypoint simply packages that game (game/ plus screenshots/)
+// into a dossier for the judge; all gameplay lives in the static files beside it.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -43,6 +50,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log('Twin Lanterns: dossier written — spot-the-difference game, 4 levels');
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
